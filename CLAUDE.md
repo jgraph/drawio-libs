@@ -42,8 +42,10 @@ python3 tools/validate_lib.py libs/<set>/*.xml --contact-sheet /tmp/sheet.html
 Conventions (each learned the hard way):
 
 - **Basename = corpus slug and must be globally unique across all of
-  `libs/**`** (`build-libs.js` uses `basename(file, '.xml')` only). Use
-  `tabler-outline.xml`, never `outline.xml` inside a folder.
+  `libs/**`**. Use `tabler-outline.xml`, never `outline.xml` inside a folder.
+  Files nested deeper than one directory get the directories prefixed onto
+  the slug (`fortinet/v2/logos.xml` → `fortinet-v2-logos`) and `build-libs.js`
+  fails fast on duplicate slugs — but prefer unique basenames for new sets.
 - The `<mxlibrary title>` attribute feeds both the app's sidebar section name
   and the corpus set name. Always set it.
 - **Every entry needs a human-readable `title`** — titles are the only search
