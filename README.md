@@ -32,6 +32,8 @@ The compressed XML may be obtained by clicking on the Encode button at https://j
   * WARNING: No license is given by DO for these icons. Use at your own risk!
 
 ## Vector Libraries
+* <a href="https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fjgraph.github.io%2Fdrawio-libs%2Flibs%2Fpunipo-unicode%2Fpunipo-invisible-spacing.xml" target="_blank">PUNIPO Invisible Spacing:</a> One colored SVG reference card explaining SPACE (U+0020), NO-BREAK SPACE (U+00A0), and ZERO WIDTH SPACE (U+200B). Original PUNIPO artwork, created with Codex by the authorized AI agent for PUNIPO, licensed MIT. <a href="https://github.com/kanitabetakunai/punipo-little-tools/tree/6506d1d08a80372a5923c9ac070e887dc2f8e845/resources/unicode-spacing">Source 6506d1d08a80372a5923c9ac070e887dc2f8e845</a> (2026-12-01).
+  * The 840 × 600 card is a single image: position and resize it as a unit. Embedded labels are not individual draw.io text cells; individual colors are not exposed as recolorable mono swatches. The editable SVG, MIT text, and pinned official-builder instructions are in the source folder.
 
 * <a href="https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fjgraph.github.io%2Fdrawio-libs%2Flibs%2Fun-ocha-icons-v02.xml" target="_blank">UN-OCHA Icons v.02:</a> United Nations OCHA <a href="https://github.com/UN-OCHA/humanitarian-icons" target="_blank">Humanitarian Icons v.02</a> (CC0), 387 recolorable UN Blue icons. Successor to the 2012 raster set above.
   * NOTE: OCHA released a newer <a href="https://github.com/UN-OCHA/humanitarian-icons-2026-BDU" target="_blank">Humanitarian Icons 2026</a> set (389 icons, July 2026), but it is licensed CC BY 4.0; the v.02 set above remains the latest CC0 (public domain) release.
