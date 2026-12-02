@@ -11,7 +11,7 @@ not finished until the server side is regenerated (see checklist below).
 
 ## Library format
 
-Two entry types inside `<mxlibrary title="...">[JSON array]</mxlibrary>`:
+Entry types inside `<mxlibrary title="...">[JSON array]</mxlibrary>`:
 
 - **Recolorable mono** (`xml` entries): uncompressed, entity-escaped
   mxGraphModel wrapping one image cell whose style carries
@@ -26,18 +26,42 @@ Two entry types inside `<mxlibrary title="...">[JSON array]</mxlibrary>`:
   the "Accessible" icon).
 - **Color** (`data` entries): plain base64 SVG data URIs, artwork untouched.
   Reference: `libs/flat-color-icons.xml`, `libs/fluent-emoji/fluent-emoji.xml`.
+- **Color, editable** (`xml` entries like mono): multi-colour artwork whose
+  every flat colour is one CSS class, so each colour is editable. The
+  Format panel labels a colour with its selector ("Fill .outline"), so name
+  classes by role (`.outline`, `.background`, `.text`) - the builder's
+  automatic names (`fill-26bdbb`) are the fallback. One class per colour:
+  every surface of a colour follows one swatch, so where a colour is both a
+  line and a fill, the lines are converted to filled outlines of that class. Dark mode: rule values
+  as `light-dark(light, dark)` pairs and `style="color-scheme:light dark"`
+  on the root (white backgrounds -> `#121212`, draw.io's dark canvas; black
+  text -> white). Reference: `libs/rubrik/rubrik-icons.xml`.
+- **Edges** (`xml` entries): edge-only models (connectors such as cables), no
+  image, no label. Kept in their own file (`libs/rubrik/rubrik-cables.xml`):
+  the icon-search builders unwrap images and have nothing to unwrap here.
+  Dark mode: `strokeColor=light-dark(light,dark)`, the dark value lightened
+  where the colour falls under 3:1 against `#121212`.
 
 ## Building or refreshing a set
 
 Use the committed pipeline — do not hand-roll conversions:
 
 ```
-python3 tools/build_lib.py --mode mono-fill|mono-stroke|color \
+python3 tools/build_lib.py --mode mono-fill|mono-stroke|color|color-editable \
   --src <flat-svg-dir> --out libs/<set>/<unique-name>.xml \
   --set-title "Pretty Name" --w 48 --h 48 [--title-map map.json] \
   [--strip-prefix/-suffix ...] [--exclude RE] [--expect N] [--report r.json]
-python3 tools/validate_lib.py libs/<set>/*.xml --contact-sheet /tmp/sheet.html
+python3 tools/build_lib.py --mode edges --src <mxlibrary file> --out ... # connectors
+python3 tools/validate_lib.py libs/<set>/*.xml --contact-sheet /tmp/sheet.html \
+  [--vector-only]
 ```
+
+Sizes: `--w/--h` for one size; `--scale S` for a set drawn at one scale
+(drop size = the SVG's own size x S, so line weights stay equal across the
+set; `--scale 1` for artwork already at its drop size, e.g. rack panels at
+160 px wide); `--size-map map.json` for exceptions. `--no-sort` keeps the
+file order (name files `01-...`) instead of sorting by title.
+`--vector-only` fails on any raster: use it for sets published as vectors.
 
 Conventions (each learned the hard way):
 
@@ -159,3 +183,16 @@ Known traps (do not re-litigate without re-checking, licenses change):
   'mxlibrary'`, so the `title` attribute is safe everywhere; entry `w`/`h` is
   the default drop size (icons scale from viewBox — 48 is the house default,
   30 for map pins, 64 for pictograms).
+- Editable entries (mono and color-editable) are drawn by the editor as an
+  inlined `<symbol>` with the colours as CSS variables on its `<use>`. Two
+  things then draw BLACK although the SVG is fine: shapes reached through a
+  `<use>` inside the artwork (reused parts — the builder refuses them; build
+  such artwork in color mode) and gradient stops coloured by CSS classes
+  (the builder keeps stop colours as attributes). Check a new set by
+  rendering the built file with draw.io itself (`Graph.getSvg` per entry),
+  not only the contact sheet, which shows the raw SVGs. A `data` entry
+  reaches the app as `image=data:image/svg+xml,<base64>` (the `;base64` goes:
+  a `;` would split the style).
+- The inlined artwork's CSS lives in the page: `@import` and `url()` to
+  anything but `#id` are refused by the validator (they would fetch from
+  outside).
